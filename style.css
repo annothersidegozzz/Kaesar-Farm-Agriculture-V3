@@ -1,0 +1,1610 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Lato:wght@400&display=swap');
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+body { font-family: 'Lato', sans-serif; }
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+:root {
+    /* Gunakan variabel agar mudah diganti-ganti */
+    --font-primary: 'Poppins', sans-serif;
+    --font-heading: 'Montserrat', sans-serif;
+}
+
+/* --- VARIABLES & BASE --- */
+:root {
+    /* --- WARNA BARU (#82b937) --- */
+    --primary-color: #82b937;       /* Warna Utama Hijau Baru */
+    --primary-hover: #6aa02d;      /* Warna Hover (Sedikit lebih gelap agar elegan) */
+    
+    /* --- BACKGROUND & TEKS (PUTIH) --- */
+    --bg-dark: #ffffff;
+    --bg-card: #f4f4f4;
+    --text-white: #121212;         /* Hitam */
+    --text-gray: #555555;          /* Abu-abu */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* --- MODAL POPUP (KEMBALI KE GAYA AWAL) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10000; /* Pastikan di atas navbar */
+    left: 0; top: 0; 
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85); 
+    align-items: center; 
+    justify-content: center;
+    overflow: hidden !important; /* Mencegah double scroll */
+    padding: 20px;
+}
+
+/* 2. Bingkai Putih (Modal Content) */
+.modal-content {
+    background-color: #ffffff !important;
+    width: 100% !important;
+    max-width: 450px !important;
+    max-height: 90vh !important; /* Batas tinggi popup */
+    border-radius: 20px !important;
+    border: 2px solid var(--primary-color) !important;
+    position: relative !important; /* Jangkar untuk tombol X */
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important; /* Kunci agar tombol X diam */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* 3. Tombol Close "X" (DIAM MATI) */
+.close-modal {
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    width: 35px !important;
+    height: 35px !important;
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 10100 !important;
+    border: 2px solid white !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    transition: 0.3s !important;
+}
+
+/* Menaikkan posisi gambar agar terlihat lebih ke tengah layar */
+.modal-img {
+    margin-top: -30px !important; /* Angka minus akan menarik gambar ke atas */
+    margin-bottom: 10px !important;
+    transform: scale(0.95) !important; /* Sedikit mengecilkan agar tidak terlalu penuh */
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh; /* Gunakan min-height, bukan height tetap */
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('assets/img/homepage.jpeg') no-repeat center center/cover;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    color: white;
+    padding: 100px 20px; /* Tambahkan padding agar konten tidak mepet */
+}
+
+@media (max-width: 768px) {
+    .hero {
+        /* 1. Gunakan tinggi tetap (px) agar lebih stabil daripada vh */
+        height: 400px !important; 
+        min-height: 400px !important; 
+        
+        /* 2. Reset semua padding agar tidak terdorong ke atas */
+        padding: 0 !important;
+        margin: 0 !important;
+
+        /* 3. Kunci Flexbox untuk centering vertikal & horizontal */
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important; /* Tengah Vertikal */
+        align-items: center !important;     /* Tengah Horizontal */
+        
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        /* 4. Hilangkan margin-top jika ada */
+        margin-top: 0 !important; 
+        width: 100% !important;
+        padding: 0 20px !important;
+        text-align: center !important;
+        
+        /* Pastikan elemen di dalamnya juga ikut center */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem !important;
+        margin-bottom: 10px !important;
+    }
+
+    .hero-content p {
+        font-size: 1rem !important;
+        margin-bottom: 20px !important;
+    }
+}
+
+.hero-content h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 10px; font-weight: 300; }
+.hero-content p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: #f0f0f0; }
+
+/* --- TOMBOL UTAMA (#82b937) --- */
+.btn {
+    display: inline-block; padding: 12px 35px; background-color: var(--primary-color);
+    color: white; text-decoration: none; border-radius: 30px; transition: 0.3s;
+    font-weight: 600;
+}
+.btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+
+/* --- FEATURES --- */
+.features { padding: 100px 10% 50px; text-align: center; }
+
+.features-grid {
+    display: flex; justify-content: space-around;
+    background: var(--bg-card);
+    padding: 60px 40px;
+    border-radius: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    margin: -160px auto 0; position: relative; z-index: 10; gap: 30px;
+    max-width: 1100px;
+}
+
+.feature-card { flex: 1; }
+.feature-icon {
+    font-size: 3rem; /* Ukuran icon */
+    margin-bottom: 20px;
+    color: var(--primary-color); /* Otomatis berwarna hijau sesuai variabel Anda */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-icon i {
+    /* Memberikan sedikit efek glow halus jika diinginkan */
+    filter: drop-shadow(0 4px 6px rgba(141, 181, 67, 0.2));
+}
+.feature-card h3 { color: var(--primary-color); margin-bottom: 10px; font-size: 1.2rem; }
+.feature-card p { color: var(--text-gray); font-size: 0.9rem; }
+
+/* --- PRODUCTS --- */
+.products { padding: 80px 10%; }
+.section-title { font-size: 2.5rem; margin-bottom: 50px; font-weight: 300; text-align: center; color: #121212; }
+
+.product-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden; transition: 0.3s;
+    border: 1px solid #eee;
+}
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.product-image { width: 100%; height: 250px; object-fit: cover; cursor: pointer; }
+.product-info { padding: 25px; }
+.product-price { color: var(--primary-color); font-weight: bold; margin-bottom: 10px; font-size: 1.2rem; }
+.product-desc { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px; }
+
+/* --- TOMBOL PRODUK (#82b937) --- */
+.btn-view {
+    background: none; border: 1px solid var(--primary-color);
+    color: var(--primary-color); padding: 8px 20px; border-radius: 20px;
+    cursor: pointer; transition: 0.3s; font-weight: 600;
+}
+.btn-view:hover { background-color: var(--primary-color); color: white; }
+
+/* --- MODAL POPUP --- */
+.modal {
+    display: none; position: fixed; z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    width: 90%; max-width: 500px;
+    border-radius: 20px; position: relative;
+    overflow: hidden; color: #121212;
+}
+
+.close-modal {
+    position: absolute; right: 15px; top: 15px;
+    font-size: 30px; color: white; z-index: 100;
+    background: rgba(0,0,0,0.5); width: 40px; height: 40px;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; transition: 0.3s;
+}
+.close-modal:hover { background-color: var(--primary-color); }
+
+.modal-img { width: 100%; height: 300px; object-fit: cover; display: block; }
+
+.modal-info-wrapper { padding: 30px; text-align: left; }
+
+/* #modalTitle { font-size: 1.5rem; margin-bottom: 5px; color: #121212; } */
+#modalPrice { color: var(--primary-color); font-size: 1.2rem; margin-bottom: 15px; }
+#modalDesc { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 25px; }
+
+
+/* --- FOOTER SECTION --- */
+footer { 
+    background-color: #f9f9f9; 
+    padding: 80px 10% 30px; 
+    border-top: 1px solid #e0e0e0; 
+}
+
+.footer-content { 
+    display: grid; 
+    grid-template-columns: 1.5fr 1fr 1fr; 
+    gap: 50px; 
+    margin-bottom: 50px; 
+}
+
+.footer-col h4 { 
+    color: #121212; 
+    margin-bottom: 25px; 
+    position: relative; 
+    padding-bottom: 10px; 
+    font-family: var(--font-heading);
+}
+
+.footer-col h4::after { 
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    bottom: 0; 
+    width: 30px; 
+    height: 2px; 
+    background-color: var(--primary-color); 
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col a { color: var(--text-gray); text-decoration: none; transition: 0.3s; }
+.footer-col a:hover { color: var(--primary-color); }
+
+/* --- SOSIAL MEDIA ICONS (PROFIL & FOOTER) --- */
+.social-links, .profile-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Base style untuk lingkaran ikon */
+.social-links a, .social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #eeeeee; 
+    color: #333 !important; /* Warna icon default gelap */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+/* --- EFEK HOVER WARNA KHUSUS --- */
+
+/* Instagram: Efek Gradient */
+.social-links a.ig:hover, 
+.social-icon.ig:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important;
+    color: white !important;
+    border-color: transparent;
+    transform: translateY(-3px);
+}
+
+/* TikTok: Efek Hitam & Glitch */
+.social-links a.tt:hover, 
+.social-icon.tt:hover {
+    background: #000 !important;
+    color: #fff !important;
+    border-color: #000;
+    transform: translateY(-3px);
+    box-shadow: 2px 2px 0 #ff0050, -2px -2px 0 #00f2ea;
+}
+
+.footer-bottom { 
+    text-align: center; 
+    padding-top: 30px; 
+    border-top: 1px solid #e0e0e0; 
+    color: #888; 
+    font-size: 0.8rem; 
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    header { padding: 15px 5%; }
+    .menu-toggle { display: block; }
+
+    /* MENU NAVBAR MELAYANG (FLOATING) */
+    .nav-links {
+        display: none; 
+        flex-direction: column; 
+        position: absolute;
+        top: 80px;      /* Memberi jarak dari navbar agar terlihat melayang */
+        right: 5%;      /* Muncul dari sisi kanan */
+        width: 220px;   /* Lebar menu kecil, tidak full layar */
+        background-color: #ffffff;
+        padding: 10px 0; /* Padding atas bawah saja */
+        border-radius: 15px; /* Sudut membulat (Elegan) */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Bayangan agar terlihat melayang */
+        border: 1px solid #eee;
+        z-index: 1000;
+    }
+
+    .nav-links.active { display: flex; }
+
+    /* AREA KLIK LUAS PADA MENU */
+    .nav-links li { 
+        margin: 0; 
+        width: 100%; /* Li memenuhi lebar menu */
+    }
+
+    .nav-links a {
+        display: block;  /* KUNCI: Membuat link memenuhi seluruh baris menu */
+        width: 100%;
+        padding: 15px 25px; /* Area klik jadi besar/tebal */
+        text-align: left; /* Teks rata kiri agar lebih rapi di kotak kecil */
+        font-size: 1rem;
+        color: #333;
+        transition: 0.3s;
+        border-radius: 0; /* Menghilangkan radius agar background hover penuh */
+    }
+
+    /* Feedback visual saat tombol ditekan */
+    .nav-links a:hover, 
+    .nav-links a.active { 
+        background-color: #f4f4f4; /* Warna abu muda saat ditekan */
+        color: var(--primary-color); 
+    }
+
+    /* BAGIAN LAINNYA TETAP */
+    .features-grid { margin-top: 20px; flex-direction: column; border-radius: 20px; padding: 40px 20px; }
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+    .social-links { justify-content: center; }
+}
+
+/* =========================================
+   ELEGAN ABOUT PAGE STYLES
+   ========================================= */
+.hero {
+    display: flex;
+    align-items: center; /* Tengah secara vertikal */
+    justify-content: center; /* Tengah secara horizontal */
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Memastikan elemen di dalamnya (h1, p, btn) ikut ke tengah */
+    justify-content: center;
+}
+
+/* =========================================
+   ELEGAN ABOUT PAGE - STYLES PERFECTION
+   ========================================= */
+
+/* 1. GLOBAL & CONTAINER RESET */
+.about-page-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   RESET TOTAL - ANTI GARIS GANDA
+   ========================================= */
+
+/* 1. Matikan semua HR dan semua Border pada Judul secara paksa */
+hr, 
+.profile-divider, 
+hr.profile-divider,
+.about-text h2, 
+.about-text .section-title {
+    border: none !important;
+    border-bottom: 0 !important;
+    height: 0 !important;
+    outline: none !important;
+    background: none !important;
+}
+
+/* 2. Sembunyikan HR secara fisik agar tidak ada garis melintang */
+hr {
+    display: none !important;
+}
+
+/* 3. HERO SECTION (BANNER ATAS) */
+.about-hero {
+    position: relative;
+    width: 100%;
+    height: 600px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    color: white;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), 
+                url('assets/img/aboutpage.jpeg') no-repeat center center/cover !important;
+}
+
+.about-hero h1 { border: none !important; color: white !important; }
+
+/* 4. WRAPPER PROFIL */
+.about-content-detail {
+    padding: 80px 5%;
+    background-color: #fff;
+}
+
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto 60px auto !important;
+}
+
+/* 1. Kunci Judul (Container Garis) */
+.about-text .section-title {
+    color: #82b937 !important;
+    font-size: 1.1rem !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+    /* PENGATURAN POSISI */
+    display: table !important;    /* Mengunci lebar hanya sepanjang teks */
+    position: relative !important;
+    text-align: left !important;   /* Paksa rata kiri */
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 25px !important; /* Jarak ke nama di bawahnya */
+    padding-bottom: 5px !important;  /* Jarak teks ke garis */
+    border: none !important;
+}
+
+/* 2. Garis yang Menempel di Awalan Huruf */
+.about-text .section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;      /* Menempel di bawah teks */
+    left: 0;        /* MULAI DARI AWALAN HURUF */
+    width: 60px;    /* Panjang garis */
+    height: 4px;    /* Ketebalan garis */
+    background-color: #82b937;
+    border-radius: 2px;
+}
+
+/* 3. Penyesuaian agar tidak lari ke tengah di Desktop */
+.about-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Memastikan semua isi text rata kiri */
+    text-align: left;
+}
+
+/* 6. FOTO PROFIL PORTRAIT */
+.about-image {
+    flex: 1;
+    max-width: 380px;
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    aspect-ratio: 3 / 4; 
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 7. RESPONSIVE (MOBILE) */
+@media (max-width: 992px) {
+    .about-wrapper {
+        flex-direction: column !important;
+        gap: 30px !important; /* Kurangi jarak antar admin */
+    }
+    .about-text {
+        align-items: flex-start !important; 
+        text-align: left !important;
+        padding-left: 15px; 
+    }
+}
+
+@media (max-width: 768px) {
+    /* MENGURANGI TINGGI GAMBAR ABOUT AGAR TIDAK KEPANJANGAN */
+    .about-hero { 
+        /* Kita coba angka 120px, jika ini masih kepanjangan, berarti ada padding tersembunyi */
+        height: 130px !important; 
+        min-height: 130px !important; 
+        
+        /* MENGHAPUS SEMUA JARAK GAGAL (Penyebab utama gambar panjang) */
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important; 
+        align-items: center !important;
+        text-align: center !important;
+        
+        overflow: hidden !important; /* Memotong elemen yang keluar jalur */
+    }
+
+    .about-hero h1 {
+        font-size: 1.8rem !important;
+        margin: 0 !important;
+    }
+
+    /* Merampingkan jarak konten profil */
+    .about-content-detail {
+        padding: 40px 5% !important; /* Kurangi padding atas bawah */
+    }
+
+    .about-wrapper {
+        margin-bottom: 40px !important; /* Jarak antar Admin 1 dan 2 dipersempit */
+    }
+
+    /* Pastikan Judul Rata Kiri & Garis Tetap di Awal Huruf */
+    .about-text .section-title {
+        display: table !important; 
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        text-align: left !important;
+    }
+
+    .about-text .section-title::after {
+        left: 0 !important; /* Kunci garis di awal huruf P */
+        transform: none !important;
+        bottom: -5px !important;
+    }
+
+    .about-image {
+        max-width: 280px !important; /* Kecilkan foto di HP agar proporsional */
+    }
+}
+
+/* --- FEATURES SECTION --- */
+.features {
+    padding: 60px 10% 40px; 
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.features .section-title {
+    margin-bottom: 40px;
+    color: #121212; 
+    font-weight: 300;
+    font-size: 2.5rem;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    background: var(--bg-card);
+    padding: 50px 40px;
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+    margin-top: 0; 
+    gap: 30px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.feature-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--primary-color); /* Ikon fitur #82b937 */
+}
+
+.feature-card h3 {
+    color: var(--primary-color); /* Judul fitur #82b937 */
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .features {
+        padding: 40px 5%;
+    }
+    
+    .features-grid {
+        flex-direction: column;
+        padding: 40px 20px;
+        border-radius: 20px;
+    }
+    
+    .feature-card {
+        margin-bottom: 20px;
+    }
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 15px;
+    color: #121212;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color); /* Garis bawah #82b937 */
+    border-radius: 2px;
+}
+
+.about-text .section-title::after {
+    left: 0;
+    transform: none;
+}
+
+/* =========================================
+   KHUSUS PENYESUAIAN TEKS HOMEPAGE (BERANDA)
+   ========================================= */
+
+.hero-content h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem) !important; 
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1rem !important; 
+    font-weight: 300;
+    max-width: 500px;
+    color: #f0f0f0; 
+}
+
+.section-title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem) !important; 
+    letter-spacing: 1px;
+}
+
+.feature-card h3 {
+    font-size: 1rem !important; 
+    letter-spacing: 1px;
+}
+
+.feature-card p {
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+}
+
+.product-title {
+    font-size: 1.1rem !important;
+    color: #121212;
+}
+
+.product-price {
+    font-size: 0.95rem !important;
+}
+
+.product-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.4;
+}
+
+/* --- PENYESUAIAN MOBILE (HP) --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 1.8rem !important; 
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem !important;
+    }
+
+    .section-title {
+        font-size: 1.5rem !important;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 2px; /* Hampir menempel */
+}
+
+/* --- FITUR KLIK SELURUH CARD --- */
+.product-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+/* --- BADGE & GAYA RESTOCK --- */
+.restock-item {
+    cursor: default !important; /* Agar user tahu tidak bisa diklik */
+    transform: none !important; /* Matikan efek hover angkat */
+}
+
+.restock-item .product-image {
+    filter: grayscale(1) opacity(0.7); /* Gambar jadi hitam putih & pudar */
+}
+
+.badge-restock {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #e67e22; /* Warna Oranye Labu */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- RESPONSIVITAS GRID --- */
+.product-grid {
+    display: grid;
+    /* auto-fit akan menyesuaikan jumlah kolom secara otomatis sesuai lebar layar */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* Paksa 1 kolom di HP kecil agar gambar besar */
+    }
+    .product-image {
+        height: 200px; /* Sesuaikan tinggi gambar agar pas di layar HP */
+    }
+}
+
+/* KHUSUS MOBILE (HP) */
+@media (max-width: 768px) {
+    .about-hero {
+        height: 500px !important; /* Gunakan pixel agar stabil di HP */
+        background-attachment: scroll !important; /* Matikan fixed di HP agar tidak terpotong */
+        padding-top: 60px; /* Ruang agar teks tidak tertutup navbar */
+    }
+}
+
+/* Container Media Sosial di Profil */
+.profile-social {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px hide solid #eee; /* Garis tipis pemisah di atas ikon */
+}
+
+.profile-social span {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    font-weight: 600;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    margin: -5px;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    background: #f4f4f4;
+    color: #333;
+}
+
+/* Warna Hover Instagram */
+.social-icon.ig:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Warna Hover TikTok */
+.social-icon.tt:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 2px 2px 0 #ff0050, -2px -2px 0 #00f2ea; /* Efek glitch khas TikTok */
+}
+
+/* Penyesuaian Mobile agar ke tengah */
+@media (max-width: 768px) {
+    .profile-social {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+}
+
+/* =========================================
+   SISTEM SOSMED UNIFORM (FOOTER & ABOUT)
+   ========================================= */
+
+/* Wadah ikon */
+.profile-social, .social-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Base style lingkaran - Menjamin warna background berubah penuh */
+.sosmed-link {
+    width: 42px !important;
+    height: 42px !important;
+    background-color: #eeeeee !important; /* Warna default */
+    color: #333 !important; /* Warna icon default */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease-in-out !important;
+    border: 1px solid #ddd !important;
+    font-size: 1.2rem !important;
+}
+
+/* Hover Instagram - Latar belakang berubah gradient penuh */
+.sosmed-link.ig:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    transform: translateY(-3px);
+}
+
+/* Hover TikTok - Latar belakang berubah hitam penuh */
+.sosmed-link.tt:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000 !important;
+    transform: translateY(-3px);
+    box-shadow: 2px 2px 0 #ff0050, -2px -2px 0 #00f2ea !important;
+}
+
+/* Pastikan icon di dalam berubah jadi putih saat hover */
+.sosmed-link:hover i {
+    color: #ffffff !important;
+}
+
+/* =========================================
+   SISTEM STATUS PRODUK (TIDAK BISA DIKLIK)
+   ========================================= */
+.restock-item {
+    pointer-events: none !important; /* Mematikan semua klik */
+    cursor: default !important;
+}
+
+.restock-item .product-image {
+    filter: grayscale(1) opacity(0.6);
+}
+
+.badge-restock {
+    display: none; /* Disembunyikan dulu, dimunculkan via JS */
+}
+
+/* --- CSS UNTUK TOMBOL ADMIN BERDAMPINGAN (WARNA KAESAR FARM) --- */
+.wa-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Membagi 2 kolom sama besar */
+    gap: 12px !important; 
+    margin-top: 10px !important;
+}
+
+.btn-wa-alt {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 10px !important;
+    /* Menggunakan warna hijau Kaesar Farm */
+    background-color: #82b937 !important; 
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 12px !important;
+    font-weight: bold !important;
+    font-size: 0.9rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(130, 185, 55, 0.2) !important;
+    border: none !important;
+}
+
+.btn-wa-alt:hover {
+    /* Warna saat kursor menempel (sedikit lebih gelap) */
+    background-color: #6a9a2d !important; 
+    transform: translateY(-3px) !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Menghapus spesifik warna hijau WA lama agar seragam dengan brand Anda */
+.admin-seto, .admin-isma { 
+    background-color: #82b937 !important; 
+}
+
+/* Jika Anda ingin Admin Isma sedikit berbeda agar pembeli bisa membedakan: */
+.admin-isma { 
+    background-color: #72a331 !important; /* Hijau yang senada tapi beda tone sedikit */
+}
+
+.kapsul-putih {
+    flex: 1;
+    max-width: 140px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    border: 1px solid #82b937;
+    background-color: #ffffff !important; /* PAKSA tetap putih */
+    color: #82b937 !important; /* PAKSA teks tetap hijau */
+    font-weight: 600;
+    cursor: pointer;
+    transition: none;
+}
+
+/* Bulatan Radio Button */
+.kapsul-putih input[type="radio"] {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+    accent-color: #82b937; /* Bulatan jadi hijau SAAT terpilih */
+    cursor: pointer;
+    
+    /* MENGAKTIFKAN INDIKATOR BIRU SAAT DI-TAP */
+    outline: none;
+}
+
+/* Mencegah efek "ngeblok" saat hover atau fokus */
+.kapsul-putih:hover, 
+.kapsul-putih:focus-within {
+    background-color: #ffffff !important;
+    color: #82b937 !important;
+}
+
+/* Feedback visual saat ditekan (opsional: sedikit mengecil saja tanpa ganti warna) */
+.kapsul-putih:active {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   PERBAIKAN TOTAL NAVBAR KAESAR FARM
+   ========================================= */
+
+/* 1. KHUSUS LAYAR DEKSTOP (LAPTOP) */
+header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 70px !important;
+    background-color: white !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 10% !important;
+    border-bottom: 1px solid #eee !important;
+}
+
+/* Pastikan Menu Tulisan Muncul di Dekstop */
+.nav-links {
+    display: flex !important;
+    list-style: none !important;
+    gap: 25px !important;
+}
+
+/* Sembunyikan Tombol Burger di Dekstop */
+.menu-toggle {
+    display: none !important;
+}
+
+/* 2. KHUSUS LAYAR HP */
+@media (max-width: 768px) {
+    header {
+        padding: 0 5% !important;
+    }
+
+    /* Sembunyikan Menu Tulisan di HP */
+    .nav-links {
+        display: none !important; 
+        position: fixed !important;
+        top: 70px !important;
+        right: 5% !important;
+        flex-direction: column !important;
+        background: white !important;
+        width: 200px !important;
+        border-radius: 15px !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+    }
+
+    /* Munculkan Menu saat Klik Burger */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    /* Munculkan Tombol Burger di HP */
+    .menu-toggle {
+        display: block !important;
+    }
+}
+
+/* 3. PERBAIKAN POPUP (MODAL) AGAR TIDAK NABRAK */
+.modal {
+    padding-top: 90px !important; 
+    z-index: 9000 !important;
+}
+
+/* --- MERAPIKAN POSISI MENU DAN WARNA LINK --- */
+
+/* 1. Mengatur wadah utama agar Logo kiri, Menu kanan */
+header .navbar, header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+/* 2. Mengatur Nav Links agar tidak menumpuk di bawah logo */
+.nav-links {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important; /* Paksa mendatar di Desktop */
+    align-items: center !important;
+    list-style: none !important;
+}
+
+/* 3. Mengubah Warna Default Link (Biru) jadi Hitam/Hijau */
+.nav-links li a {
+    color: #333333 !important; /* Warna hitam elegan */
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    transition: 0.3s !important;
+}
+
+/* Warna saat kursor diarahkan (Hover) */
+.nav-links li a:hover {
+    color: #82b937 !important; /* Hijau Kaesar Farm */
+}
+
+/* Memberi jarak antar menu */
+.nav-links li {
+    margin-left: 25px !important;
+}
+
+/* Memastikan Logo tidak terhimpit */
+.logo {
+    flex-shrink: 0 !important;
+}
+
+/* --- PAKSA MENU KE KANAN --- */
+
+/* Ini akan mendorong seluruh blok menu ke sisi kanan navbar */
+.nav-links {
+    margin-left: auto !important; 
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    list-style: none !important;
+}
+
+/* Memberi jarak antar menu agar tidak terlalu rapat */
+.nav-links li {
+    margin-left: 20px !important;
+    margin-right: 0 !important;
+}
+
+/* Pastikan logo tetap di kiri dan tidak ikut tergeser */
+.logo {
+    margin-right: 20px !important;
+}
+
+/* --- FIX POSISI MENU MEPET KANAN --- */
+
+/* 1. Paksa kontainer header untuk menggunakan seluruh lebar layar */
+header {
+    display: flex !important;
+    justify-content: center !important; /* Sebagai pengaman */
+}
+
+/* 2. Pastikan ada ruang antara logo dan menu */
+.navbar {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-between !important; /* Logo kiri, Menu kanan */
+    align-items: center !important;
+    padding: 0 5% !important; /* Beri jarak sedikit dari pinggir layar agar tidak terlalu nempel */
+}
+
+/* 3. Dorong Menu ke Kanan */
+.nav-links {
+    display: flex !important;
+    margin-left: auto !important; /* Kunci utama pendorong ke kanan */
+    list-style: none !important;
+    gap: 30px !important; /* Jarak antar link menu */
+}
+
+/* 4. Pastikan Link tidak turun ke bawah (tetap satu baris) */
+.nav-links li {
+    display: inline-block !important;
+    white-space: nowrap !important;
+}
+
+/* 5. Pastikan menu burger tidak mengganggu di Desktop */
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none !important;
+    }
+}
+
+/* =========================================
+   PENYESUAIAN KHUSUS TAMPILAN HP
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. Header tetap menetap tapi padding lebih rapat */
+    header {
+        padding: 0 5% !important;
+        height: 60px !important; /* Sedikit lebih pendek agar lega */
+    }
+
+    /* 2. Sembunyikan menu link asli dan ubah jadi melayang */
+    .nav-links {
+        display: none !important; /* Sembunyi secara default */
+        position: fixed !important;
+        top: 70px !important; /* Muncul di bawah navbar */
+        right: 5% !important;
+        width: 220px !important;
+        background-color: #ffffff !important;
+        flex-direction: column !important; /* Berjejer ke bawah */
+        gap: 0 !important;
+        border-radius: 15px !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        border: 1px solid #eee !important;
+        overflow: hidden !important;
+        z-index: 10000 !important;
+    }
+
+    /* 3. Munculkan menu saat tombol burger diklik (Aktif via JS) */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    /* 4. Rapikan link di dalam menu melayang */
+    .nav-links li {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .nav-links a {
+        display: block !important;
+        padding: 15px 20px !important;
+        width: 100% !important;
+        border-bottom: 1px solid #f9f9f9 !important;
+        color: #333 !important;
+    }
+
+    /* 5. Tampilkan Tombol Burger (Garis Tiga) */
+    .menu-toggle {
+        display: block !important;
+        font-size: 1.5rem !important;
+        cursor: pointer !important;
+        color: #82b937 !important; /* Warna hijau khas Kaesar Farm */
+    }
+}
+
+.modal {
+    z-index: 99999 !important;
+}
+
+/* Memperbaiki Tombol Close agar selalu di depan dan bisa diklik */
+.close-modal {
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    width: 35px !important;
+    height: 35px !important;
+    background-color: rgba(0,0,0,0.6) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    font-size: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 100001 !important; /* Angka super tinggi */
+    border: none !important;
+    pointer-events: auto !important; /* Memastikan bisa menerima klik */
+}
+
+.close-modal:hover {
+    background-color: #6a9a2d !important; /* Hijau yang lebih gelap saat di-hover */
+    transform: scale(1.1); /* Sedikit membesar saat disentuh */
+}
+
+/* --- FIX MODAL DESKTOP AGAR TIDAK TERPOTONG --- */
+.modal-content {
+    max-height: 90vh !important; /* Maksimal 90% tinggi layar */
+    overflow-y: auto !important; /* Munculkan scroll jika konten kepanjangan */
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    width: 90% !important;
+    max-width: 600px !important;
+    margin: auto !important;
+}
+
+
+/* Memastikan area tombol Admin tetap terlihat */
+.modal-body {
+    padding: 20px !important;
+}
+
+/* Jika layar sangat pendek, pastikan tombol WA tidak mepet */
+.wa-buttons-container {
+    margin-top: 15px !important;
+    padding-bottom: 10px !important;
+}
+
+/* --- POPUP FIX: VERSI EKSTRA RAPAT --- */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    align-items: center; 
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fff !important;
+    width: 95% !important;
+    max-width: 450px !important;
+    max-height: 85vh !important; 
+    border-radius: 25px !important; 
+    border: 2px solid #82b937 !important;
+    position: relative !important;
+    overflow: hidden !important; 
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* 1. Hilangkan padding atas pada area scroll agar gambar naik maksimal */
+.modal-scroll-area {
+    overflow-y: auto !important;
+    width: 100%;
+    padding: 0 15px 15px 15px !important; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* SCROLLBAR STYLE */
+.modal-scroll-area::-webkit-scrollbar { width: 10px; }
+.modal-scroll-area::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; margin: 15px 2px; }
+.modal-scroll-area::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; border: 2px solid #f1f1f1; }
+.modal-scroll-area::-webkit-scrollbar-thumb:hover { background: #82b937; }
+
+/* 2. Gambar Modal - Margin bawah dibuat 0 agar Nama Produk menempel */
+.modal-img {
+    width: 210px !important;
+    height: 210px !important;
+    /* 35px di atas untuk ruang tombol close, 0px di bawah agar rapat ke teks */
+    margin: 35px auto 0px auto !important; 
+    border-radius: 12px !important;
+    object-fit: cover !important;
+    flex-shrink: 0;
+}
+
+/* 3. Merapatkan Teks Body */
+.modal-body {
+    text-align: center;
+    width: 100%;
+    padding: 0 !important; /* Hapus padding body */
+}
+
+/* Hilangkan margin bawaan judul agar langsung di bawah gambar */
+.modal-body h3, #modalTitle {
+    margin: 0 !important;
+    padding: 5px 0 0 0 !important; /* Jarak 5px hanya untuk sedikit nafas */
+    font-size: 1.3rem;
+    line-height: 1.1;
+}
+
+/* Deskripsi dirapatkan ke judul dan unit selector */
+#modalDesc {
+    margin: 2px 0 10px 0 !important; /* Perkecil jarak atas dan bawah */
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.3;
+}
+
+/* 4. Unit Selector (Kg/Biji) - Lebih ramping dan naik */
+.unit-selector {
+    margin: 0 auto 10px auto !important; 
+    padding: 6px 12px !important; /* Padding lebih tipis */
+    background: #f4fbf0;
+    border-radius: 10px;
+    border: 1px dashed #82b937;
+    width: 85%; /* Lebar sedikit dikurangi agar proporsional */
+}
+
+/* 5. WA Grid - Menempel di bawah unit selector */
+.wa-grid {
+    margin-top: 0px !important; /* Hapus jarak atas */
+    gap: 10px !important;
+}
+
+.btn-wa-alt {
+    padding: 8px 5px !important; /* Tombol lebih tipis */
+    font-size: 0.85rem !important;
+}
+
+/* Tombol close tetap di atas */
+.close-modal {
+    position: absolute !important;
+    top: 15px;
+    right: 15px;
+    z-index: 10001;
+}
+
+/* --- STATUS STOK HABIS (VERSI KAESAR FARM) --- */
+
+.product-card[data-status="habis"] {
+    opacity: 1 !important;
+    filter: none !important;
+    /* Memberikan tanda dilarang pada kursor */
+    cursor: not-allowed !important; 
+    /* Tetap auto agar user HP bisa scroll saat menyentuh kartu ini */
+    pointer-events: auto !important; 
+    position: relative !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pastikan elemen di dalam kartu habis tidak mengubah kursor kembali ke tangan */
+.product-card[data-status="habis"] *,
+.product-card[data-status="habis"] .btn-view {
+    cursor: not-allowed !important;
+    pointer-events: none; /* Tombol benar-benar mati secara klik */
+}
+
+.product-card[data-status="habis"]:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Label Orange untuk Stok Habis */
+.product-card[data-status="habis"] .badge-restock {
+    display: block !important;
+    background-color: #ff9800 !important;
+    color: white !important;
+    position: absolute !important;
+    top: 15px;
+    left: 15px;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    font-weight: bold !important;
+    font-size: 0.8rem !important;
+    z-index: 10;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Tombol Orange untuk Stok Habis */
+.product-card[data-status="habis"] .btn-view {
+    background-color: #ff9800 !important;
+    color: white !important;
+    border: none !important;
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    box-shadow: 0 0 8px #25d366;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Tambahkan di style.css paling bawah */
+.unit-selector label:hover {
+    background-color: #e8f5e9 !important;
+    border-color: #82b937 !important;
+    transform: scale(1.05);
+}
+
+/* TOAST NOTIFICATION THEME KAESAR FARM */
+#custom-toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    
+    /* Warna Hijau Kaesar Farm (Sesuaikan jika kodenya berbeda) */
+    background-color: rgba(130, 185, 55, 0.95); 
+    color: white;
+    
+    padding: 15px 30px;
+    border-radius: 12px; /* Dibuat agak kotak tumpul agar serasi dengan card */
+    font-size: 0.95rem;
+    font-weight: 600;
+    z-index: 1000000;
+    
+    /* Efek Mewah */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    backdrop-filter: blur(5px); 
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#custom-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Tambahkan Icon Check/Warning di depan pesan */
+#custom-toast::before {
+    content: "\f06a"; /* Icon FontAwesome Circle Info */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+@media (max-width: 480px) {
+    #custom-toast {
+        width: 85%;
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
+        top: 20px;
+    }
+}
+
+/* Pastikan Navbar selalu berada di lapisan paling depan */
+header {
+    position: fixed !important;
+    top: 0;
+    z-index: 999999 !important;
+    background-color: white; /* Hindari navbar transparan yang menipu klik */
+}
+
+.navbar {
+    pointer-events: auto !important; /* Memaksa elemen bisa diklik */
+}
+
+/* Jika di mobile menu tidak bisa diklik */
+.nav-links.active {
+    display: flex !important;
+    z-index: 1000000 !important;
+}
+
+/* PAKSA SEMUA GAMBAR PRODUK JADI KOTAK DENGAN SUDUT HALUS */
+.product-card img, 
+.product-image-container img, 
+#modalImg {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    
+    /* Tambahkan kelengkungan sudut di sini */
+    border-radius: 13px !important; 
+    
+    /* Opsional: Beri bayangan tipis agar gambar lebih 'muncul' */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: block;
+}
+
+/* Pastikan container modal tidak memotong bayangan gambar */
+.modal-content {
+    overflow: visible !important;
+}
+
+/* Untuk Memendekkan Gambar di HP */
+@media (max-width: 480px) {
+    .homepage-banner { 
+        width: 100%;
+        max-height: 200px; /* Sesuaikan angka ini (makin kecil makin pendek) */
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* Merapatkan jarak antar kotak agar tidak terlalu panjang ke bawah */
+    section, .container, .unit-selector-container {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        margin-top: 5px !important;
+        margin-bottom: 5px !important;
+    }
+
+    h1 { font-size: 1.4rem !important; } /* Kecilkan ukuran teks judul */
+}

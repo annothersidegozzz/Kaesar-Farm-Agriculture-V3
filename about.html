@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Kaesar Farm</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="assets/img/icon.png">
+    
+    <style>
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        /* Memastikan menu mobile muncul di atas konten about */
+        .nav-links.active {
+            display: flex !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="assets/img/logo.png" alt="Logo Kaesar Farm" class="navbar-logo-img">
+                <span>Kaesar Farm</span>
+            </div>
+            
+            <div class="menu-toggle" id="hamburgerBtn">☰</div>
+            
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#products">Produk</a></li>
+                <li><a href="about.html" class="active">Tentang Kami</a></li>
+                <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="about-page-container">
+        <section class="about-hero">
+            <div class="hero-content">
+                <h1>Tentang Kaesar Farm</h1>
+                <p>Dedikasi kami untuk menghadirkan kesegaran hidroponik terbaik langsung ke meja makan Anda.</p>
+            </div>
+        </section>
+
+        <section class="about-content-detail">
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <img src="assets/img/own.jpeg" alt="M Seto Adjie">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Profil Pemilik Usaha</h2>
+                    <h3>M Seto Adjie</h3>
+                    <p style="font-style: italic; color: #666;">Pendiri & Kepala Petani</p>
+                    <p>Halo! Saya M Seto Adjie, pendiri Kaesar Farm. Kami berkomitmen menghubungkan hasil panen berkualitas tinggi langsung ke meja makan keluarga Anda.</p>
+                    <div class="social-links">
+                        <span>Ikuti saya di:</span>
+                        <a href="https://www.instagram.com/seto_adjie" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@mailjowo?is_" target="_blank" class="tt"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="profile-divider">
+
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <img src="assets/img/co.jpeg" alt="Isma Adjie">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Manajer Operasional</h2>
+                    <h3>Isma Adjie</h3>
+                    <p style="font-style: italic; color: #666;">Co-Founder & Admin oprasional</p>
+                    <p>Saya bertanggung jawab dalam pengelolaan kualitas tanaman dan operasional harian di Kaesar Farm agar sayuran selalu higienis.</p>
+                    <div class="social-links">
+                        <span>Ikuti saya di:</span>
+                        <a href="https://www.instagram.com/aadjie__" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@aadjie__" target="_blank" class="tt"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+     <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                     <img src="assets/img/logo.png" alt="Logo Kaesar Farm" class="navbar-logo-img">
+                    <span style="color: var(--primary-color);"></span> Kaesar Farm
+                </div>
+                <p>Menyediakan sayur Hidroponik kualitas premium langsung dari petani lokal.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/kaesarfarmagriculture" target="_blank" class="sosmed-link ig"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kaesarfarm" target="_blank" class="sosmed-link tt"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#products">Produk</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kontak Kami</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Bedagan, Pulung, Kec. Pulung, Ponorogo</li>
+                    <li><i class="fas fa-phone"></i> +62 895-3977-68008</li>
+                    <li><i class="fas fa-envelope"></i> kaesarfarm@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2019 Kaesar Farm. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gunakan script mandiri yang sangat simpel agar tidak konflik
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('hamburgerBtn');
+            const menu = document.getElementById('navMenu');
+
+            if (btn && menu) {
+                btn.onclick = function() {
+                    menu.classList.toggle('active');
+                };
+
+                // Tutup menu jika link diklik
+                const links = menu.getElementsByTagName('a');
+                for (let link of links) {
+                    link.onclick = function() {
+                        menu.classList.remove('active');
+                    };
+                }
+            }
+        });
+    </script>
+</body>
+</html>

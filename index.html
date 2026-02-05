@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaesar Farm Agriculture</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="assets/img/icon.png">
+
+    <style>
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-logo-img {
+            height: 40px; 
+            width: auto;
+            display: block;
+        }
+
+        /* Styling tambahan untuk unit selector agar rapi */
+        .unit-selector label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+        .unit-selector input[type="radio"]:checked + span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="assets/img/logo.png" alt="Logo Kaesar Farm" class="navbar-logo-img">
+                <span style="color: var(--primary-color);"></span>Kaesar Farm
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#products">Produk</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Sayur Segar Langsung dari Petani</h1>
+            <p>Kami menyediakan aneka sayuran Hidroponik terbaik untuk kesehatan keluarga Anda.</p>
+            <a href="#products" class="btn">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Mengapa Memilih Kami?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>100% Organik</h3>
+                    <p>Ditanam tanpa pestisida kimia berbahaya, aman untuk dikonsumsi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Pengiriman Cepat</h3>
+                    <p>Pesan pagi, kami antar langsung ke depan pintu rumah Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Kualitas premium dengan harga yang bersahabat langsung dari kebun.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2 class="section-title">Katalog Sayur Segar</h2>
+        
+        <div class="product-grid">
+           <article class="product-card" data-status="ada" onclick="openModal('Slada Segar', 'Slada segar kaya akan Nutrisi', this.querySelector('img').src, this)">
+                <img src="assets/img/slada.jpeg" alt="Slada" class="product-image">
+                <div class="product-info">
+                    <div class="badge-restock">Tersedia</div>
+                    <h3 class="product-title">Slada</h3>
+                    <div class="product-price" style="color: #666; font-size: 0.85rem;">Cek Harga: kg / biji</div>
+                    <p class="product-desc">Sayuran daun yang kaya nutrisi dan sangat segar.</p>
+                    <button class="btn-view">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-status="ada" onclick="openModal('Sawi', 'Sawi segar hasil panen hidroponik pilihan.', this.querySelector('img').src, this)">
+                <img src="assets/img/sawi.jpeg" alt="Sawi" class="product-image">
+                <div class="product-info">
+                    <div class="badge-restock">Tersedia</div>
+                    <h3 class="product-title">Sawi</h3>
+                    <div class="product-price" style="color: #666; font-size: 0.85rem;">Cek Harga: kg / biji</div>
+                    <p class="product-desc">Sawi hijau segar, renyah dan sehat.</p>
+                    <button class="btn-view">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-status="ada" onclick="openModal('Sledri', 'Sledri segar dan juicy untuk aroma masakan.', this.querySelector('img').src, this)">
+                <img src="assets/img/sledri.jpeg" alt="Sledri" class="product-image">
+                <div class="product-info">
+                    <div class="badge-restock">Tersedia</div>
+                    <h3 class="product-title">Sledri</h3>
+                    <div class="product-price" style="color: #666; font-size: 0.85rem;">Cek Harga: kg / biji</div>
+                    <p class="product-desc">Sledri pilihan dengan kualitas terbaik.</p>
+                    <button class="btn-view">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-status="habis" onclick="openModal('Bayam hijau', 'Bayam segar cocok untuk sayur bening.', this.querySelector('img').src, this)">
+                <img src="assets/img/bayam.jpeg" alt="Bayam" class="product-image">
+                <div class="product-info">
+                    <div class="badge-restock">Segera Hadir</div>
+                    <h3 class="product-title">Bayam</h3>
+                    <div class="product-price" style="color: #666; font-size: 0.85rem;">Stok Kosong</div>
+                    <p class="product-desc">Akan segera tersedia setelah masa panen berikutnya.</p>
+                    <button class="btn-view">Habis</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                     <img src="assets/img/logo.png" alt="Logo Kaesar Farm" class="navbar-logo-img">
+                    <span style="color: var(--primary-color);"></span> Kaesar Farm
+                </div>
+                <p>Menyediakan sayur Hidroponik kualitas premium langsung dari petani lokal.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/kaesarfarmagriculture" target="_blank" class="sosmed-link ig"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kaesarfarm" target="_blank" class="sosmed-link tt"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#products">Produk</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kontak Kami</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Bedagan, Pulung, Kec. Pulung, Ponorogo</li>
+                    <li><i class="fas fa-phone"></i> +62 895-3977-68008</li>
+                    <li><i class="fas fa-envelope"></i> kaesarfarm@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2019 Kaesar Farm. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div class="modal-scroll-area">
+                <img id="modalImg" src="" alt="Detail Produk" class="modal-img">
+                
+                <div class="modal-body">
+                    <div class="modal-info-wrapper">
+                        <h3 id="modalTitle">Nama Produk</h3>
+                        <p id="modalDesc">Deskripsi...</p>
+                        
+                        <div class="unit-selector-container" style="margin: 15px 0; padding: 15px; background: #f4fbf0; border-radius: 12px; border: 1px dashed #82b937; width: 100%; box-sizing: border-box; text-align: center;">
+                            <p style="font-weight: bold; font-size: 0.9rem; margin: 0 0 15px 0; color: #333;">Pilih Satuan Pesanan:</p>
+                            
+                            <div style="display: flex; justify-content: center; gap: 10px;">
+                                <label class="kapsul-putih">
+                                    <input type="radio" name="unit" value="kg" onclick="updateWAUnits('kg')">
+                                    <span>Per Kg</span>
+                                </label>
+
+                                <label class="kapsul-putih">
+                                    <input type="radio" name="unit" value="biji" onclick="updateWAUnits('biji')">
+                                    <span>Per Biji</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="order-section">
+                            <p style="text-align: center; font-size: 0.85rem; color: #666; margin-bottom: 10px;">
+                                Pesan melalui WhatsApp (Pilih Admin yang Aktif):
+                            </p>
+                            <div class="wa-grid">
+                                <a id="waAdmin1" href="javascript:void(0)" class="btn-wa-alt admin-seto" onclick="checkSelection(event)">
+                                    <span><span class="status-dot"></span> Admin Seto</span>
+                                </a>
+                                <a id="waAdmin2" href="javascript:void(0)" class="btn-wa-alt admin-isma" onclick="checkSelection(event)">
+                                    <span><span class="status-dot"></span> Admin Isma</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+    // 1. Ambil semua elemen yang dibutuhkan
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        // 2. Fungsi untuk buka/tutup menu (Tombol Burger)
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // 3. Fungsi Tambahan: Menutup menu saat link diklik (SOLUSI MASALAH ANDA)
+        navLinksItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Hapus class active agar menu menutup kembali
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+
+    <div id="custom-toast">Silakan pilih satuan pesanan terlebih dahulu!</div>
+
+</body>
+</html>
